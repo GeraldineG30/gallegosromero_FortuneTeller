@@ -13,11 +13,16 @@ def get_positive_age(prompt):
 
 # User input
 # Title
-print ("\n" + "*" *40)
+print ("\n" + "*" *45)
 print ('%-15s %-15s %15s' % ("*", "FORTUNE TELLER", "*"))
+print ("\n" + "*" *45)
 
 full_name = input("Enter your full name: ")
 age = get_positive_age("Enter your age: ")
 favorite_color = input("Enter your favorite color: ")
 
+print ("\n" + "*" *45)
+print ('%-15s %-15s %15s' % ("!", "YOUR FORTUNE", "!"))
+print ("\n" + "*" *45)
+print(full_name.upper())
 print(favorite_color.lower())
