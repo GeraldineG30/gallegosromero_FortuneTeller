@@ -7,22 +7,31 @@ def get_positive_age(prompt):
             value = int(input(prompt))
             if value > 0:
                 return value
-            print("Please enter a positve number")
+            print("Please enter a positve number.")
         except ValueError:
-            print("That is not a valid number")
+            print("That is not a valid number.")
+
+def get_length(prompt):
+    return len(prompt)
+    
 
 # User input
 # Title
-print ("\n" + "*" *45)
+print ("\n" + "*" *47)
 print ('%-15s %-15s %15s' % ("*", "FORTUNE TELLER", "*"))
-print ("\n" + "*" *45)
+print ("*" *47)
 
 full_name = input("Enter your full name: ")
 age = get_positive_age("Enter your age: ")
 favorite_color = input("Enter your favorite color: ")
 
-print ("\n" + "*" *45)
+length_name = get_length(full_name)
+
+# Output
+print ("\n" + "!" *47)
 print ('%-15s %-15s %15s' % ("!", "YOUR FORTUNE", "!"))
-print ("\n" + "*" *45)
-print(full_name.upper())
-print(favorite_color.lower())
+print ("!" *47)
+print('%10s %15s' % ("Name: ", full_name.upper()))
+print('%10s %15s' % ("Name Length: ", str(length_name) + "  characteres"))
+print('%10s %15s' % ("Favorite color: ", favorite_color.lower()))
+
