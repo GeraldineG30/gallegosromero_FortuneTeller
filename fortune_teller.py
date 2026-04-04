@@ -11,11 +11,13 @@ def get_positive_age(prompt):
         except ValueError:
             print("That is not a valid number")
 
+# User input
 # Title
 print ("\n" + "*" *40)
 print ('%-15s %-15s %15s' % ("*", "FORTUNE TELLER", "*"))
 
-# User input
 full_name = input("Enter your full name: ")
 age = get_positive_age("Enter your age: ")
 favorite_color = input("Enter your favorite color: ")
+
+print(favorite_color.lower())
