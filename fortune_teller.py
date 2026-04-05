@@ -31,6 +31,13 @@ def get_fortune(prompt, age):
         else:
             category = "Cosmic Insight and Wisdom"
             message = "Your path is bright like the stars"
+    elif 7 <= lucky_number <= 9:
+        if prompt == "red":
+            category = "Personal Growth"
+            message = "You are one in a million"
+        else:
+            category = "Unlucky"
+            message = "Good luck next time"
     else:
         if prompt == "blue":
             category = "Prosperity"
