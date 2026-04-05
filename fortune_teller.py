@@ -42,7 +42,7 @@ def get_fortune(prompt, age):
     lucky_percentage = lucky_number / age * 100
 
     print('%-20s %d' % ("Lucky number: ", lucky_number))
-    print('%-20s %s' % ("Fortune: ", category))
+    print('%-20s %s' % ("Fortune category: ", category))
     print('%-20s %.3f' % ("Lucky percentage: ", lucky_percentage))
     print()
     print('%-20s' % ("Your fortune: "))
@@ -73,5 +73,16 @@ print('%-20s %s' % ("Age: ", age))
 print('%-20s %s' % ("Favorite color: ", favorite_color.lower()))
 get_fortune(favorite_color, age)
 
-
+# Print to a txt file
+category, message = get_fortune(favorite_color, age)
+with open("fortune_output.txt", "w") as f:
+    f.write(f"Name: {full_name.upper()}\n")
+    f.write(f"Fortune category: {category}\n")
+    f.write(f"Your fortune: {message}\n")
+print ("\n" + "=" *47)
+print ('%-15s' % (" Fortune saved to fortune_output.txt"))
+print ("=" *47)
+print ("\n" + "=" *47)
+print ('%-15s' % (" Goodbye " + full_name + " Have a nice day!"))
+print ("=" *47)
 
