@@ -20,7 +20,7 @@ def get_fortune(prompt, age):
     if 1 <= lucky_number <= 3:        
         if prompt == "pink":
             category = "Professional Growth"
-            message = "You are on the rigth path to success"
+            message = "You are on the right path to success"
         else:
             category = "Adventure"
             message = "Walk the words you talk and talk the words you walk"
@@ -30,7 +30,7 @@ def get_fortune(prompt, age):
             message = "Calmness will guide you"
         else:
             category = "Cosmic Insight and Wisdom"
-            message = "Your path is brigth like the stars"
+            message = "Your path is bright like the stars"
     else:
         if prompt == "blue":
             category = "Prosperity"
@@ -41,12 +41,15 @@ def get_fortune(prompt, age):
     
     lucky_percentage = lucky_number / age * 100
 
-    print('%20s %4s' % ("Lucky number: ", lucky_number))
-    print('%20s %4s' % ("Fortune: ", category))
-    print('%20s %4.3f' % ("Lucky percentage: ", lucky_percentage))
+    print('%-20s %d' % ("Lucky number: ", lucky_number))
+    print('%-20s %s' % ("Fortune: ", category))
+    print('%-20s %.3f' % ("Lucky percentage: ", lucky_percentage))
     print()
-    print('%20s' % ("Your fortune: "))
-    print('%20s' % (message))
+    print('%-20s' % ("Your fortune: "))
+    print('%s' % (message))
+    print()
+
+    return category, message
 
 # User input
 # Title
@@ -64,10 +67,11 @@ length_name = get_length(full_name)
 print ("\n" + "!" *47)
 print ('%-15s %-15s %15s' % ("!", "YOUR FORTUNE", "!"))
 print ("!" *47)
-print('%10s %15s' % ("Name: ", full_name.upper()))
-print('%17s %17s' % ("Name Length: ", str(length_name) + "  characteres"))
-print('%9s %13s' % ("Age: ", age))
-print('%20s %4s' % ("Favorite color: ", favorite_color.lower()))
+print('%-20s %s' % ("Name: ", full_name.upper()))
+print('%-20s %s' % ("Name Length: ", str(length_name) + "  characters"))
+print('%-20s %s' % ("Age: ", age))
+print('%-20s %s' % ("Favorite color: ", favorite_color.lower()))
 get_fortune(favorite_color, age)
+
 
 
