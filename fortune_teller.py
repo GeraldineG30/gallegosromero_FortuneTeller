@@ -1,5 +1,6 @@
 # Geraldine Gallegos Romero     4/5/2026
 
+import random
 # Functions
 def get_positive_age(prompt):
     while True:
@@ -13,7 +14,39 @@ def get_positive_age(prompt):
 
 def get_length(prompt):
     return len(prompt)
+
+def get_fortune(prompt, age):
+    lucky_number = random.randint(1,10)
+    if 1 <= lucky_number <= 3:        
+        if prompt == "pink":
+            category = "Professional Growth"
+            message = "You are on the rigth path to success"
+        else:
+            category = "Adventure"
+            message = "Walk the words you talk and talk the words you walk"
+    elif 4 <= lucky_number <= 6:
+        if prompt == "green":
+            category = "Wellness and Mindfulness"
+            message = "Calmness will guide you"
+        else:
+            category = "Cosmic Insight and Wisdom"
+            message = "Your path is brigth like the stars"
+    else:
+        if prompt == "blue":
+            category = "Prosperity"
+            message = "Success and abundance will come"
+        else:
+            category = "Love"
+            message = "You will find love soon"
     
+    lucky_percentage = lucky_number / age * 100
+
+    print('%20s %4s' % ("Lucky number: ", lucky_number))
+    print('%20s %4s' % ("Fortune: ", category))
+    print('%20s %4.3f' % ("Lucky percentage: ", lucky_percentage))
+    print()
+    print('%20s' % ("Your fortune: "))
+    print('%20s' % (message))
 
 # User input
 # Title
@@ -35,4 +68,6 @@ print('%10s %15s' % ("Name: ", full_name.upper()))
 print('%17s %17s' % ("Name Length: ", str(length_name) + "  characteres"))
 print('%9s %13s' % ("Age: ", age))
 print('%20s %4s' % ("Favorite color: ", favorite_color.lower()))
+get_fortune(favorite_color, age)
+
 
