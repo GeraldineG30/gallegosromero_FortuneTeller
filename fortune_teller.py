@@ -12,8 +12,8 @@ def get_positive_age(prompt):
         except ValueError:
             print("That is not a valid number.")
 
-def get_length(prompt):
-    return len(prompt)
+def get_length(name):
+    return len(name.strip())
 
 def get_fortune(prompt, age):
     lucky_number = random.randint(1,10)
@@ -38,7 +38,8 @@ def get_fortune(prompt, age):
         else:
             category = "Love"
             message = "You will find love soon"
-    
+    # I didin't know if we were supposed to use the colors as if's or to make the text
+    # mention the color, for me it made sense to make it as if's
     lucky_percentage = lucky_number / age * 100
 
     print('%-20s %d' % ("Lucky number: ", lucky_number))
@@ -61,7 +62,7 @@ full_name = input("Enter your full name: ")
 age = get_positive_age("Enter your age: ")
 favorite_color = input("Enter your favorite color: ")
 
-length_name = get_length(full_name)
+length_name = get_length(full_name) # call of function
 
 # Output
 print ("\n" + "!" *47)
@@ -71,10 +72,9 @@ print('%-20s %s' % ("Name: ", full_name.upper()))
 print('%-20s %s' % ("Name Length: ", str(length_name) + "  characters"))
 print('%-20s %s' % ("Age: ", age))
 print('%-20s %s' % ("Favorite color: ", favorite_color.lower()))
-get_fortune(favorite_color, age)
-
-# Print to a txt file
 category, message = get_fortune(favorite_color, age)
+
+# Print to txt file
 with open("fortune_output.txt", "w") as f:
     f.write(f"Name: {full_name.upper()}\n")
     f.write(f"Fortune category: {category}\n")
